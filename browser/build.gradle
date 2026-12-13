@@ -1,0 +1,10 @@
+plugins { id 'com.android.application' }
+android {
+    namespace 'org.veil.browser'
+    compileSdk { version = release(37) { minorApiLevel = 0 } }
+    defaultConfig { applicationId 'org.veil.browser'; minSdk 29; targetSdk 35; versionCode 17; versionName '0.2.4' }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+    buildTypes { release { minifyEnabled false } }
+    packaging { jniLibs { useLegacyPackaging = true; keepDebugSymbols += ['**/librouter_i2pd.so'] } }
+}
+dependencies { implementation 'org.mozilla.geckoview:geckoview:162.0.20261204170453' }
